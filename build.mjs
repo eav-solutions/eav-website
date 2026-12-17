@@ -31,6 +31,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1);
 const platformTag = a => (a.status === 'live' ? '' : 'Coming soon · ') + andList(a.platforms);
 const storeLinks = a => a.status !== 'live' ? '' : [
+  a.stores?.web && `<a class="btn btn-primary" href="${a.stores.web}">Go to ${esc(a.name)}</a>`,
   a.stores?.appStore && `<a class="btn btn-primary" href="${a.stores.appStore}">Download on the App Store</a>`,
   a.stores?.googlePlay && `<a class="btn btn-ghost" href="${a.stores.googlePlay}">Get it on Google Play</a>`,
 ].filter(Boolean).join('\n        ');
@@ -113,7 +114,7 @@ const word = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const appsIntro = live.length
   ? `${cap(word(live.length))} ${live.length === 1 ? 'app is' : 'apps are'} out now${soon.length ? `, and ${word(soon.length)} more ${soon.length === 1 ? 'is' : 'are'} on the way` : ''}.`
-  : `${cap(word(soon.length))} ${soon.length === 1 ? 'app is' : 'apps are'} on the way, coming first to the App Store.`;
+  : `${cap(word(soon.length))} ${soon.length === 1 ? 'app is' : 'apps are'} on the way${soon.some(a => a.platforms.includes('Web')) ? ': games for phones, coming first to the App Store, and a revision website' : ', coming first to the App Store'}.`;
 
 page({
   path: 'index.html', nav: 'home',
@@ -161,9 +162,9 @@ ${apps.map(a => `      <article class="card">
       <h2>Quick to pick up, fair to play</h2>
     </div>
     <ul class="points">
-      <li><strong>No adverts and no tracking.</strong> Our apps don't follow you around or sell your data, and you don't need an account to play.</li>
-      <li><strong>Your progress stays on your phone.</strong> Scores, streaks and saved games are kept on your device, not on our servers.</li>
-      <li><strong>Clear about anything you buy.</strong> Optional extras are sold through the App Store or Google Play, with the price shown up front.</li>
+      <li><strong>No adverts and no tracking.</strong> Our apps don't follow you around or sell your data, and our games don't need an account.</li>
+      <li><strong>Your data stays where it should.</strong> In our games, scores, streaks and saved games are kept on your device, not on our servers. On Your Marks keeps each student's progress online so it works on any device, and says exactly what it keeps in its privacy section.</li>
+      <li><strong>Clear about anything you buy.</strong> Optional extras in our games are sold through the App Store or Google Play, and On Your Marks passes are paid for on the web through Stripe, always with the price shown up front.</li>
     </ul>
   </div>
 </section>

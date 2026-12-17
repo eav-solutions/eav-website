@@ -7,7 +7,7 @@ export default {
   icon: 'my-app-icon.png',      // in static/assets/
   status: 'soon',               // 'soon', or 'live' once it's in a store
   platforms: ['iPhone', 'Android'],
-  stores: { appStore: '', googlePlay: '' }, // store links, shown once status is 'live'
+  stores: { appStore: '', googlePlay: '' }, // store links, shown once status is 'live'; a web app uses { web: 'https://…' }
   summary: 'One or two sentences for the card on the home page.',
   tagline: 'A short line under the name on its own page.',
   description: 'One sentence for search engines.',
